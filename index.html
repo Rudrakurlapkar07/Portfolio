@@ -13,7 +13,7 @@
     <!-- Navigation Bar -->
     <header>
         <nav class="wrap">
-            <a class="logo" href="#home">Portfolio<span></span></a>
+            <a class="logo" href="#home">Portfolio.<span></span></a>
 
             <div class="navlinks">
                 <a href="#home">Home</a>
@@ -28,27 +28,38 @@
     <main class="wrap">
 
         <!-- Home Section -->
-        <section class="hero" id="home">
-            <div>
-                <p class="eyebrow">HELLO, I'M</p>
-                <h1>Rudra<span>.</span></h1>
-                <h2>Student & Creative Designer</h2>
+<section id="home" class="hero">
 
-                <p>
-                    I enjoy building websites, learning new
-                    technologies and creating meaningful designs.
-                </p>
+    <!-- Live wallpaper background -->
+    <video class="video-background" autoplay muted loop playsinline>
+        <source src="toji_live.mp4" type="video/mp4">
+    </video>
 
-                <div class="actions">
-                    <a class="btn" href="#projects">View my work</a>
-                    <a class="btn outline" href="#contact">Contact me</a>
-                </div>
-            </div>
+    <!-- Dark overlay -->
+    <div class="hero-overlay"></div>
 
-            <div class="portrait">
-                <img src="profile.jpg" alt="My Photo">
-            </div>
-        </section>
+    <!-- Introduction -->
+    <div class="hero-content">
+
+        <p class="hero-label">HELLO, I'M</p>
+
+        <h1>Rudra</h1>
+
+        <h2>Student & Creative Designer</h2>
+
+        <p class="hero-description">
+            I enjoy building websites, learning new
+            technologies and creating meaningful designs.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#projects" class="work-btn">View my work</a>
+            <a href="#contact" class="contact-btn">Contact me</a>
+        </div>
+
+    </div>
+
+</section>
 
         <!-- About Section -->
         <section id="about">
@@ -125,36 +136,56 @@
         <section id="contact">
             <p class="eyebrow">/ GET IN TOUCH</p>
             <h2>Social Media.</h2>
+<div class="actions contact-links">
 
-            <div class="actions contact-links">
+    <!-- Gmail -->
+    <a class="social-logo gmail"
+       href="https://mail.google.com/mail/?view=cm&to=rkg51268@gmail.com"
+       target="_blank" rel="noopener noreferrer">
 
-                <!-- Gmail -->
-                <a class="social-logo gmail"
-                   href="https://mail.google.com/mail/?view=cm&to=rkg51268@gmail.com"
-                   target="_blank" rel="noopener noreferrer">
+        <img src="gmail.png" alt="Gmail">
 
-                    <img src="gmail.png" alt="Gmail">
+        <div class="contact-info">
+            <h3>Gmail</h3>
+            <p>rkg51268@gmail.com</p>
+        </div>
 
-                </a>
+    </a>
 
-                <!-- Instagram -->
-                <a class="social-logo instagram"
-                   href="https://www.instagram.com/rudra_kurlapkar?utm_source=qr&hvrq=amUxMDNyd2xhdjZx"
-                   target="_blank" rel="noopener noreferrer">
+    <!-- Instagram -->
+    <a class="social-logo instagram"
+       href="https://www.instagram.com/rudra_kurlapkar?utm_source=qr&hvrq=amUxMDNyd2xhdjZx"
+       target="_blank" rel="noopener noreferrer">
 
-                    <img src="insta.png" alt="Instagram">
+        <img src="insta.png" alt="Instagram">
 
-                </a>
+        <div class="contact-info">
+            <h3>Instagram</h3>
+            <p>@rudra_kurlapkar</p>
+        </div>
 
-            </div>
+    </a>
+
+</div>
+        
         </section>
 
     </main>
 
     <!-- Footer -->
     <footer>
-        © 2026 Rudra. Built with HTML & CSS.
+        i am trying to make this website based on my learning and my designing skills. This is my first portfolio website. I will keep updating it as I learn new things and improve my skills.
     </footer>
 
 </body>
 </html>
+
+<script>
+    window.addEventListener("scroll", () => {
+        const header = document.querySelector("header");
+
+        header.classList.toggle(
+            "scrolled", window.scrollY > 50
+        );
+    });
+</script>
