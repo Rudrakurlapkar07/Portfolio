@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rudra | Creative Developer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Unbounded:wght@500;700;900&family=Space+Mono:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+
+    <style>
+            
+                /* ==============================
+                1. Colour Palette
+                ============================== */
+
+                
+                :root {
+                    /* Main Colours */
+                    --background: #F3F0E5;
+                    --text: #242424;
+
+                    /* Accent Colour */
+                    --accent: #B64932;
+
+                    /* Secondary Colours */
+                    --nav-bg: #D2CDC2;
+                    --muted: #77746B;
+
+                    /* Additional Variables */
+                    --card-bg: #D2CDC2;
+                    --border-color: #C5BFB3;
+                    --nav-active: #F8F5EC;
+                    --button-text: #F3F0E5;
+                }
+
+
+                /* ==============================
+                2. General Styling
+                ============================== */
+
+                * {
+                    margin: 0;
+                    padding: 0;
+                    box-sizing: border-box;
+                }
+
+                html {
+                    scroll-behavior: smooth;
+                }
+
+                body {
+                    min-height: 100vh;
+                    background-color: var(--background);
+                    background-image: url("images/baground.jpg");
+                    background-size: cover;
+                    background-position: center;
+                    background-repeat: no-repeat;
+                    color: var(--text);
+                    font-family: 'Outfit', sans-serif;
+                }
+
+                a {
+                    color: inherit;
+                    text-decoration: none;
+                }
+
+
+                /* ==============================
+                3. Floating Navigation Bar
+                ============================== */
+
+                .navbar {
+                    position: fixed;
+                    top: 25px;
+                    left: 50%;
+                    transform: translateX(-50%);
+
+                    display: flex;
+                    align-items: center;
+                    gap: 5px;
+                    padding: 6px;
+
+                    background: rgba(210, 205, 194, 0.85);
+                    backdrop-filter: blur(12px);
+                    -webkit-backdrop-filter: blur(12px);
+
+                    border: 1px solid var(--border-color);
+                    border-radius: 50px;
+
+                    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+
+                    z-index: 1000;
+                }
+
+                .navbar a {
+                    padding: 12px 24px;
+                    border-radius: 50px;
+
+                    font-size: 15px;
+                    font-weight: 500;
+                    white-space: nowrap;
+
+                    transition: all 0.3s ease;
+                }
+
+                .navbar a:hover,
+                .navbar a.active {
+                    background: var(--nav-active);
+                    color: var(--accent);
+                }
+
+                .navbar .contact-btn {
+                    background: transparent;
+                    color: var(--text);
+                }
+
+                .navbar .contact-btn:hover {
+                    background: var(--nav-active);
+                    color: var(--text);
+                }
+
+
+                /* ==============================
+                4. Hero Section
+                ============================== */
+
+                .hero {
+                    position: relative;
+                    width: 100%;
+                    height: 100vh;
+                    height: 100svh;
+                    min-height: 600px;
+                    overflow: hidden;
+                }
+
+
+                /* ==============================
+                5. Left Side Introduction
+                ============================== */
+
+                .intro {
+                    position: absolute;
+                    top: 23%;
+                    left: 5.3%;
+                    z-index: 2;
+                }
+
+                .intro h1 {
+                    font-family: 'Unbounded', sans-serif;
+                    font-size: clamp(32px, 4.2vw, 80px);
+                    font-weight: 900;
+                    letter-spacing: -3px;
+                    line-height: 1.2;
+                    white-space: nowrap;
+                    color: var(--text);
+                }
+
+                .intro p {
+                    margin-top: 12px;
+                    margin-left: 2vw;
+
+                    font-family: 'Space Mono', monospace;
+                    font-size: clamp(12px, 1.4vw, 25px);
+                    font-weight: 400;
+                    line-height: 1.6;
+                }
+
+
+                /* ==============================
+                6. Decorative Arrow
+                ============================== */
+
+                .intro-arrow {
+                    display: block;
+                    width: 12vw;
+                    margin-top: 8px;
+                    margin-left: auto;
+                    margin-right: 3vw;
+
+                    color: var(--text);
+                }
+
+
+                /* ==============================
+                7. Centre Profile Image
+                ============================== */
+
+                .profile {
+                    position: absolute;
+                    bottom: 0;
+                    left: 49%;
+                    transform: translateX(-50%);
+
+                    height: 71%;
+                    width: auto;
+
+                    z-index: 1;
+                }
+
+                .profile img {
+                    display: block;
+                    height: 100%;
+                    width: auto;
+                    object-fit: contain;
+                }
+
+
+                /* ==============================
+                8. Right Side Navigation
+                ============================== */
+
+                .quick-links {
+                    position: absolute;
+                    top: 34%;
+                    left: 63.5%;
+
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8vh;
+
+                    z-index: 3;
+                }
+
+                .quick-link {
+                    display: flex;
+                    align-items: center;
+                    gap: 18px;
+
+                    width: fit-content;
+
+                    font-family: 'Patrick Hand', cursive;
+                    font-size: clamp(25px, 2.7vw, 48px);
+                    font-weight: 400;
+
+                    color: var(--muted);
+
+                    transition: color 0.3s ease,
+                                transform 0.3s ease;
+                }
+
+                .quick-link span {
+                    display: inline-block;
+                    transition: transform 0.3s ease, color 0.3s ease;
+                }
+
+                .quick-link:hover span {
+                    color: var(--accent);
+                    transform: scale(1.15);
+                }
+
+                .arrow {
+                    width: clamp(65px, 7.5vw, 140px);
+                    height: clamp(45px, 5vw, 85px);
+                    object-fit: contain;
+
+                    transition: transform 0.3s ease;
+                }
+
+
+                /* Different Arrow Directions */
+
+                .arrow-about {
+                    transform: rotate(-40deg);
+                }
+
+                .arrow-work {
+                    transform: rotate(-55deg);
+                }
+
+                .arrow-contact {
+                    transform: rotate(-15deg);
+                }
+
+                .quick-link:nth-child(3) {
+                    margin-left: 2vw;
+                }
+
+
+                /* ==============================
+                9. Keyboard Accessibility
+                ============================== */
+
+                a:focus-visible {
+                    outline: 2px solid var(--accent);
+                    outline-offset: 5px;
+                }
+
+
+                /* PROJECT CARDS */
+            .project-card {
+                background: var(--card-bg);
+                border: 1px solid var(--border-color);
+            }
+
+            /* BUTTONS */
+            button {
+                background: var(--accent);
+                color: var(--button-text);
+                border: none;
+                transition: 0.3s ease;
+            }
+
+            button:hover {
+                background: var(--text);
+            }
+
+            /* INPUT FIELDS */
+            input,
+            textarea {
+                background: var(--nav-active);
+                color: var(--text);
+                border: 1px solid var(--border-color);
+            }
+
+            /* FOOTER */
+            footer {
+                background: var(--nav-bg);
+                color: var(--text);
+            }
+
+                /* ==============================
+                10. Mobile Responsive Design
+                ============================== */
+
+                @media (max-width: 768px) {
+
+                    .navbar {
+                        top: 15px;
+                        padding: 5px;
+                        gap: 2px;
+                    }
+
+                    .navbar a {
+                        padding: 10px 13px;
+                        font-size: 13px;
+                    }
+
+                    .hero {
+                        min-height: 800px;
+                    }
+
+                    .intro {
+                        top: 14%;
+                        left: 0;
+                        width: 100%;
+                        padding: 0 15px;
+                        text-align: center;
+                    }
+
+                    .intro h1 {
+                        font-size: clamp(25px, 7vw, 48px);
+                        letter-spacing: -1.5px;
+                    }
+
+                    .intro p {
+                        font-size: 12px;
+                        margin-left: 0;
+                    }
+
+                    .intro-arrow {
+                        display: none;
+                    }
+
+                    .profile {
+                        left: 50%;
+                        height: 53%;
+                        bottom: 0;
+                    }
+
+                    .quick-links {
+                        top: 33%;
+                        left: 0;
+                        width: 100%;
+
+                        flex-direction: row;
+                        justify-content: center;
+                        gap: 22px;
+                    }
+
+                    .quick-link {
+                        font-size: 23px;
+                        gap: 0;
+                    }
+
+                    .quick-link .arrow {
+                        display: none;
+                    }
+
+                    .quick-link:nth-child(3) {
+                        margin-left: 0;
+                    }
+                }
+/* =================================
+   1. DESIGN SYSTEM
+================================= */
+
+:root {
+    --background: #F3F0E5;
+    --text: #242424;
+    --accent: #B64932;
+    --beige: #D2CDC2;
+    --muted: #77746B;
+    --border: #C5BFB3;
+
+    --font-heading: 'Unbounded', sans-serif;
+    --font-body: 'Outfit', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+    --font-hand: 'Patrick Hand', cursive;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 30px;
+}
+
+body {
+    background: var(--background);
+    color: var(--text);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+}
+
+/* Graph paper background */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(rgba(80, 75, 65, 0.13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(80, 75, 65, 0.13) 1px, transparent 1px);
+
+    background-size: 30px 30px;
+    animation: gridMove 35s linear infinite;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+
+/* NORMAL MOUSE CURSOR */
+
+html,
+body,
+a,
+button,
+input,
+textarea,
+select {
+    cursor: auto;
+}
+
+a,
+button {
+    cursor: pointer;
+}
+
+
+/* =================================
+   3. SCROLL PROGRESS
+================================= */
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 0%;
+    height: 3px;
+
+    background: var(--accent);
+    z-index: 9997;
+}
+
+/* =================================
+   4. HERO SECTION
+================================= */
+
+.hero {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+
+    overflow: hidden;
+}
+
+.hero-top {
+    position: absolute;
+    top: 28px;
+    left: 5.3%;
+    right: 5.3%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    z-index: 10;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 900;
+}
+
+.logo span,
+.accent-dot {
+    color: var(--accent);
+}
+
+.availability {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 10px 16px;
+
+    background: rgba(210, 205, 194, 0.55);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+
+    font-family: var(--font-mono);
+    font-size: 10px;
+}
+
+.status-dot {
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    border-radius: 50%;
+    background: #628C54;
+
+    box-shadow: 0 0 0 4px rgba(98, 140, 84, 0.15);
+
+    animation: pulse 2s infinite;
+}
+
+.hero-time {
+    font-family: var(--font-mono);
+    font-size: 11px;
+}
+
+/* =================================
+   5. INTRODUCTION
+================================= */
+
+.intro {
+    position: absolute;
+    top: 23%;
+    left: 5.3%;
+
+    z-index: 3;
+}
+
+.intro-label,
+.section-number {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.intro h1 {
+    margin-top: 20px;
+
+    font-family: var(--font-heading);
+    font-size: clamp(42px, 5vw, 76px);
+    font-weight: 900;
+    letter-spacing: -4px;
+    line-height: 1.16;
+}
+
+.intro h1 .name {
+    display: inline-block;
+    animation: nameReveal 1s ease both;
+}
+
+.intro p {
+    margin-top: 17px;
+    margin-left: 25px;
+
+    font-family: var(--font-mono);
+    font-size: clamp(12px, 1.4vw, 18px);
+    line-height: 1.8;
+}
+
+.intro-extra {
+    margin-top: 60px;
+    margin-left: 25px;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.scroll-symbol {
+    font-size: 20px;
+    color: var(--accent);
+    animation: bounce 1.5s infinite;
+}
+
+/* =================================
+   6. INTRO DECORATIVE ARROW
+================================= */
+
+.intro-arrow {
+    position: absolute;
+    top: 40%;
+    left: 29%;
+
+    width: 155px;
+    color: var(--text);
+
+    z-index: 2;
+}
+
+.intro-arrow path {
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+    animation: drawArrow 2s 0.5s ease forwards;
+}
+
+/* =================================
+   7. PROFILE CHARACTER
+================================= */
+
+.profile {
+    position: absolute;
+    bottom: 0;
+    left: 49%;
+
+    height: 73%;
+    width: auto;
+
+    transform: translateX(-50%);
+    z-index: 2;
+
+    animation: characterFloat 5s ease-in-out infinite;
+}
+
+.character {
+    position: relative;
+
+    height: 100%;
+    width: auto;
+
+    display: block;
+    object-fit: contain;
+
+    filter: drop-shadow(0 15px 20px rgba(36, 36, 36, 0.12));
+
+    transition: filter 0.4s ease;
+}
+
+.profile:hover .character {
+    filter: drop-shadow(0 20px 25px rgba(182, 73, 50, 0.18));
+}
+
+.profile-glow {
+    position: absolute;
+    width: 80%;
+    height: 60%;
+
+    top: 25%;
+    left: 10%;
+
+    background: radial-gradient(
+        ellipse,
+        rgba(182, 73, 50, 0.13),
+        transparent 70%
+    );
+
+    filter: blur(35px);
+    z-index: -1;
+}
+
+.character-tag {
+    position: absolute;
+    bottom: 20%;
+    right: -25%;
+
+    padding: 9px 13px;
+
+    background: rgba(248, 245, 236, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 30px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+
+    transform: rotate(-5deg);
+}
+
+/* =================================
+   8. QUICK NAVIGATION
+================================= */
+
+.quick-links {
+    position: absolute;
+    top: 33%;
+    left: 63.5%;
+
+    display: flex;
+    flex-direction: column;
+    gap: 65px;
+
+    z-index: 5;
+}
+
+.quick-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    width: fit-content;
+
+    font-family: var(--font-hand);
+    font-size: clamp(30px, 3vw, 44px);
+    color: var(--muted);
+
+    transition: color 0.3s ease;
+}
+
+.quick-link span {
+    transition: transform 0.3s ease;
+}
+
+.quick-link small {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    opacity: 0;
+
+    transition: opacity 0.3s;
+}
+
+.quick-link .arrow {
+    width: 90px;
+    height: 55px;
+
+    overflow: visible;
+
+    transition: transform 0.4s ease;
+}
+
+.quick-link:hover {
+    color: var(--accent);
+}
+
+.quick-link:hover span {
+    transform: translateX(8px);
+}
+
+.quick-link:hover small {
+    opacity: 1;
+}
+
+.quick-link:hover .arrow {
+    transform: translateX(10px) scale(1.1);
+}
+
+/* =================================
+   9. HERO FOOTER
+================================= */
+
+.hero-footer {
+    position: absolute;
+    bottom: 25px;
+    left: 5.3%;
+    right: 5.3%;
+
+    display: flex;
+    justify-content: space-between;
+
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 1px;
+
+    color: var(--muted);
+}
+
+/* =================================
+   10. COMMON SECTIONS
+================================= */
+
+.content-section {
+    position: relative;
+    padding: 120px 8%;
+    min-height: 80vh;
+}
+
+.section-heading h2 {
+    margin-top: 20px;
+
+    font-family: var(--font-heading);
+    font-size: clamp(35px, 5vw, 65px);
+    letter-spacing: -3px;
+    line-height: 1.25;
+}
+
+.section-heading h2 span,
+.contact-content h2 span {
+    color: var(--accent);
+}
+
+/* Scroll reveal */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(45px);
+
+    transition:
+        opacity 0.8s ease,
+        transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =================================
+   11. ABOUT SECTION
+================================= */
+
+.about-section {
+    border-top: 1px solid var(--border);
+}
+
+.about-content {
+    margin-top: 65px;
+
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+    gap: 100px;
+}
+
+.about-description p {
+    max-width: 550px;
+
+    font-size: 20px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+.text-link {
+    display: inline-block;
+    margin-top: 35px;
+
+    font-family: var(--font-mono);
+    font-size: 12px;
+
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 8px;
+}
+
+.skills-box {
+    padding: 30px;
+
+    border: 1px solid var(--border);
+    background: rgba(210, 205, 194, 0.35);
+
+    border-radius: 15px;
+}
+
+.box-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.skills {
+    margin-top: 25px;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skills span,
+.project-tags span {
+    padding: 10px 15px;
+
+    border: 1px solid var(--border);
+    border-radius: 30px;
+
+    font-family: var(--font-mono);
+    font-size: 11px;
+
+    transition: all 0.3s;
+}
+
+.skills span:hover {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+    transform: translateY(-4px);
+}
+
+/* =================================
+   12. WORK SECTION
+================================= */
+
+.work-section {
+    border-top: 1px solid var(--border);
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+
+    margin-top: 65px;
+}
+
+.project-card {
+    padding: 18px;
+
+    background: rgba(210, 205, 194, 0.45);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    transform-style: preserve-3d;
+    transition: box-shadow 0.3s ease, border-color 0.3s;
+}
+
+.project-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 20px 45px rgba(36, 36, 36, 0.09);
+}
+
+.project-top {
+    display: flex;
+    justify-content: space-between;
+
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.project-top span:last-child {
+    color: var(--accent);
+    font-size: 18px;
+}
+
+.project-visual {
+    height: 230px;
+    margin-top: 20px;
+
+    border-radius: 10px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    gap: 10px;
+
+    font-family: var(--font-heading);
+    font-size: clamp(20px, 3vw, 35px);
+    font-weight: 900;
+
+    transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-visual {
+    transform: scale(0.98);
+}
+
+.project-visual small {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 2px;
+}
+
+.project-screenshot {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+}
+
+.project-one {
+    background: #D9CFC0;
+    color: #242424;
+    margin-bottom: 10px;
+}
+
+.project-two {
+    background: #C9D0C4;
+    color: #242424;
+    margin-bottom: 10px;
+}
+
+.project-three {
+    background: #D7BDB0;
+    color: #242424;
+    margin-bottom: 10px;
+}
+
+.project-info {
+    padding: 25px 5px 10px;
+}
+
+.project-info h3 {
+    font-family: var(--font-heading);
+    font-size: 20px;
+}
+
+.project-info p {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.project-tags {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.project-tags span {
+    font-size: 9px;
+    padding: 7px 12px;
+}
+
+/* =================================
+   13. CONTACT SECTION
+================================= */
+
+.contact-section {
+    min-height: 80vh;
+    border-top: 1px solid var(--border);
+}
+
+.contact-content {
+    margin-top: 70px;
+}
+
+.contact-content h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(35px, 6vw, 80px);
+    letter-spacing: -4px;
+    line-height: 1.3;
+}
+
+.contact-button {
+    margin-top: 45px;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 40px;
+
+    padding: 18px 30px;
+
+    background: var(--accent);
+    color: white;
+
+    border-radius: 50px;
+
+    font-family: var(--font-mono);
+    font-size: 13px;
+
+    transition: all 0.3s ease;
+}
+
+.contact-button:hover {
+    background: var(--text);
+    transform: translateY(-5px);
+}
+
+.contact-button span {
+    font-size: 20px;
+}
+
+footer {
+    position: absolute;
+    bottom: 30px;
+    left: 8%;
+    right: 8%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+}
+
+footer a {
+    transition: color 0.3s;
+}
+
+footer a:hover {
+    color: var(--accent);
+}
+
+/* =================================
+   14. ANIMATIONS
+================================= */
+
+@keyframes pulse {
+    50% {
+        box-shadow: 0 0 0 8px rgba(98, 140, 84, 0.05);
+    }
+}
+
+@keyframes characterFloat {
+    0%, 100% {
+        transform: translate(-50%, 0);
+    }
+
+    50% {
+        transform: translate(-50%, -12px);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(7px);
+    }
+}
+
+@keyframes drawArrow {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes nameReveal {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gridMove {
+    to {
+        background-position: 30px 30px;
+    }
+}
+
+/* =================================
+   15. TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 1024px) {
+
+    .intro h1 {
+        font-size: 48px;
+    }
+
+    .profile {
+        height: 60%;
+        left: 49%;
+    }
+
+    .quick-links {
+        left: 65%;
+        gap: 45px;
+    }
+
+    .quick-link {
+        font-size: 30px;
+        gap: 8px;
+    }
+
+    .quick-link .arrow {
+        width: 55px;
+    }
+
+    .intro-arrow {
+        display: none;
+    }
+
+    .about-content {
+        gap: 40px;
+    }
+}
+
+/* =================================
+   16. MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 768px) {
+
+    body {
+        cursor: auto;
+    }
+
+    .cursor,
+    .cursor-follower {
+        display: none;
+    }
+
+    .hero {
+        min-height: 850px;
+    }
+
+    .hero-top {
+        top: 18px;
+        left: 5%;
+        right: 5%;
+    }
+
+    .availability {
+        font-size: 8px;
+        padding: 8px 10px;
+    }
+
+    .hero-time {
+        display: none;
+    }
+
+    .intro {
+        top: 17%;
+        left: 0;
+        width: 100%;
+        padding: 0 15px;
+        text-align: center;
+    }
+
+    .intro h1 {
+        font-size: clamp(35px, 9vw, 50px);
+        letter-spacing: -2px;
+    }
+
+    .intro p {
+        margin-left: 0;
+        font-size: 11px;
+    }
+
+    .intro-extra {
+        display: none;
+    }
+
+    .profile {
+        height: 47%;
+        left: 50%;
+    }
+
+    .character-tag {
+        right: -12%;
+        bottom: 25%;
+        font-size: 7px;
+    }
+
+    .quick-links {
+        top: 43%;
+        left: 0;
+        width: 100%;
+
+        flex-direction: row;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .quick-link {
+        font-size: 23px;
+        gap: 0;
+    }
+
+    .quick-link .arrow {
+        display: none;
+    }
+
+    .quick-link small {
+        display: none;
+    }
+
+    .hero-footer {
+        left: 5%;
+        right: 5%;
+        font-size: 7px;
+    }
+
+    .content-section {
+        padding: 90px 7%;
+    }
+
+    .about-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        margin-top: 40px;
+    }
+
+    .about-description p {
+        font-size: 17px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .project-visual {
+        height: 190px;
+    }
+
+    .contact-content h2 {
+        letter-spacing: -2px;
+    }
+
+    footer {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+
+        margin-top: 100px;
+
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+
+    .hero {
+        min-height: 780px;
+    }
+
+    .intro h1 {
+        font-size: 34px;
+    }
+
+    .quick-links {
+        gap: 13px;
+    }
+
+    .quick-link {
+        font-size: 20px;
+    }
+
+    .profile {
+        height: 42%;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* NAME LETTER POP EFFECT */
+
+.pop-name {
+    display: inline-block;
+}
+
+.pop-name .letter {
+    display: inline-block;
+    transform-origin: bottom center;
+    transition: transform 0.3s ease, color 0.3s ease;
+    cursor: auto;
+}
+
+.pop-name .letter:hover {
+    transform: translateY(-15px) scale(1.25) rotate(-5deg);
+    color: var(--accent);
+}
+
+
+
+/* =================================
+   CONTACT SECTION — SPACING + FOOTER FIX
+================================= */
+
+/* The section label is gone, so bring the main content upward. */
+.contact-section {
+    padding-top: 58px;
+    padding-bottom: 105px;
+    min-height: 80vh;
+}
+
+.contact-section .contact-content {
+    margin-top: 0;
+}
+
+/* Make the footer easier to read and give the links room. */
+.contact-section footer {
+    bottom: 24px;
+    min-height: 46px;
+    padding: 13px 18px;
+    background: rgba(210, 205, 194, 0.78);
+    border-top: 1px solid var(--border-color);
+    font-size: 12px;
+    line-height: 1.5;
+    letter-spacing: 0.25px;
+}
+
+.contact-section .social-links {
+    gap: 28px;
+}
+
+.contact-section footer a {
+    display: inline-block;
+    white-space: nowrap;
+    font-weight: 700;
+}
+
+@media (max-width: 768px) {
+    .contact-section {
+        padding: 58px 7% 45px;
+        min-height: auto;
+    }
+
+    .contact-section .contact-content {
+        margin-top: 0;
+    }
+
+    .contact-section footer {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        margin-top: 75px;
+        padding: 16px;
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px 18px;
+        font-size: 11px;
+    }
+
+    .contact-section .social-links {
+        gap: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-section footer {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 13px;
+    }
+
+    .contact-section .social-links {
+        gap: 22px;
+    }
+}
+
+
+
+/* SOCIAL ICON TOY PILE — icons rest on a little ground line */
+.contact-section .social-links {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 9px;
+    min-height: 76px;
+    padding: 8px 12px 10px;
+    isolation: isolate;
+}
+.contact-section .social-links::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 5px;
+    height: 2px;
+    border-radius: 50%;
+    background: rgba(38, 35, 31, .28);
+    box-shadow: 0 4px 8px rgba(38, 35, 31, .10);
+    z-index: -1;
+}
+.contact-section .social-links .social-toy {
+    --toy-shift: 0px;
+    --toy-tilt: 0deg;
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 43px;
+    height: 43px;
+    flex: 0 0 43px;
+    border: 1px solid rgba(40, 35, 30, .16);
+    border-radius: 13px 13px 11px 11px;
+    background: #f7f2e8;
+    color: #26231f;
+    box-shadow: 0 5px 0 rgba(40, 35, 30, .12), 0 8px 12px rgba(40, 35, 30, .10);
+    transform: translate(var(--toy-shift), 0) rotate(var(--toy-tilt));
+    transition: transform .38s cubic-bezier(.2,.85,.25,1.35), box-shadow .3s ease, background .3s ease;
+    will-change: transform;
+}
+.contact-section .social-links .social-toy svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .3s ease;
+}
+.contact-section .social-links .social-toy .filled-mark,
+.contact-section .social-links .social-toy .solid-dot { fill: currentColor; stroke: none; }
+.contact-section .social-links .instagram-toy { color: #b64932; }
+.contact-section .social-links .facebook-toy { color: #3267a8; }
+.contact-section .social-links .linkedin-toy { color: #236b91; }
+.contact-section .social-links .github-toy { color: #292725; }
+.contact-section .social-links .whatsapp-toy { color: #27865a; }
+.contact-section .social-links .social-toy:hover,
+.contact-section .social-links .social-toy:focus-visible {
+    z-index: 5;
+    background: #fffaf0;
+    transform: translate(var(--toy-shift), -18px) rotate(var(--toy-tilt)) scale(1.13);
+    box-shadow: 0 7px 0 rgba(40, 35, 30, .13), 0 15px 20px rgba(40, 35, 30, .18);
+    outline: none;
+}
+.contact-section .social-links .social-toy:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.contact-section .social-links .social-toy:hover svg { transform: scale(1.08); }
+@media (max-width: 768px) {
+    .contact-section .social-links { justify-content: flex-start; padding-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .contact-section .social-links .social-toy { transition: none; }
+}
+
+/* GLOWING MOUSE TRAIL */
+#mouse-trail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 99999;
+    overflow: visible;
+}
+
+#trail-path {
+    fill: none;
+    stroke: #B64932;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    filter:
+        drop-shadow(0 0 3px #B64932)
+        drop-shadow(0 0 7px #B64932)
+        drop-shadow(0 0 14px #B64932);
+}/* MOUSE TRAIL */
+#mouse-trail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 99999;
+}
+
+#trail-path {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+</style>
+
+</head>
+<!-- SCROLL PROGRESS -->
+    <div class="scroll-progress"></div>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-top">
+            <a href="#home" class="logo">RK<span>.</span></a>
+
+            <div class="availability">
+                <span class="status-dot"></span>
+                Available for opportunities
+            </div>
+
+            <div class="hero-time">INDIA · <span id="clock">00:00</span></div>
+        </div>
+
+        <!-- INTRO -->
+        <div class="intro">
+
+            <div class="intro-label">
+            </div>
+
+            <h1>
+                hey, i'm<br>
+                <span class="pop-name">Rudra</span><span class="accent-dot">.</span>
+            </h1>
+
+            <p>
+                A DEVELOPER BY SKILL,<br>
+                A DESIGNER BY PASSION.
+            </p>
+
+            <div class="intro-extra">
+                <span>SCROLL TO EXPLORE</span>
+                <span class="scroll-symbol">↓</span>
+            </div>
+
+        </div>
+
+        <!-- DECORATIVE ARROW -->
+        <svg class="intro-arrow" viewBox="0 0 180 100">
+            <path d="M5 10 C80 25 20 120 65 85 S130 55 165 65"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"/>
+            <path d="M151 49 L166 65 L145 71"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"/>
+        </svg>
+
+        <!-- PROFILE IMAGE -->
+        <div class="profile parallax">
+
+            <div class="profile-glow"></div>
+
+            <img src="images/profile.png"
+                 alt="Illustrated portrait of Rudra"
+                 class="character">
+
+            <span class="character-tag">
+                <span class="status-dot"></span>
+                CREATIVE MIND
+            </span>
+
+        </div>
+
+        <!-- RIGHT NAVIGATION -->
+        <div class="quick-links">
+
+            <a href="#about" class="quick-link magnetic">
+                <svg class="arrow" viewBox="0 0 110 60">
+                    <path d="M5 45 Q45 5 100 25 M80 8 L101 25 L79 37"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="3"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+                <span>about</span>
+            </a>
+
+            <a href="#work" class="quick-link magnetic">
+                <svg class="arrow" viewBox="0 0 110 60">
+                    <path d="M5 45 Q45 5 100 25 M80 8 L101 25 L79 37"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="3"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+                <span>my work</span>
+            </a>
+
+            <a href="#contact" class="quick-link magnetic">
+                <svg class="arrow" viewBox="0 0 110 60">
+                    <path d="M5 15 Q45 55 100 30 M80 12 L101 30 L78 44"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="3"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"/>
+                </svg>
+                <span>contact</span>
+            </a>
+
+        </div>
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="content-section about-section" id="about">
+
+        <div class="section-heading reveal">
+            <h2>A little about <span>me.</span></h2>
+        </div>
+
+        <div class="about-content reveal">
+
+            <div class="about-description">
+                <p>
+                    Hey! I'm Rudra, a computer science student
+                    passionate about building digital experiences.
+                    I enjoy developing websites, exploring new
+                    technologies and turning creative ideas into reality.
+                </p>
+
+                <a href="#contact" class="text-link magnetic">
+                    LET'S CONNECT ↗
+                </a>
+            </div>
+
+            <div class="skills-box">
+                <span class="box-label">MY TOOLKIT</span>
+
+                <div class="skills">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                    <span>Python</span>
+                    <span>Java</span>
+                    <span>SQL</span>
+                    <span>GitHub</span>
+                    <span>UI Design</span>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WORK SECTION -->
+    <section class="content-section work-section" id="work">
+
+        <div class="section-heading reveal">
+            <h2>Things I've <span>built.</span></h2>
+        </div>
+
+        <div class="project-grid">
+
+            <article class="project-card tilt-card reveal">
+
+                <div class="project-top">
+                    <span>WEB DEVELOPMENT</span>
+                    <span>↗</span>
+                </div>
+
+                <div class="project-visual project-one">
+                    <span>GLOWVERA</span>
+                    <small>SKINCARE & HAIRCARE</small>
+                    <img src="images/Glowvera.png" alt="Glowvera Project Screenshot" class="project-screenshot">
+                    </img>
+
+                </div>
+
+                <div class="project-info">
+                    <h3>Glowvera</h3>
+                    <p>Skincare and haircare e-commerce website.</p>
+                    <div class="project-tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>JavaScript</span>
+                    </div>
+                </div>
+
+            </article>
+
+
+            <article class="project-card tilt-card reveal">
+
+                <div class="project-top">
+                    <span>PYTHON</span>
+                    <span>↗</span>
+                </div>
+
+                <div class="project-visual project-two">
+                    <span>WEATHER APP</span>
+                    <small>LIVE WEATHER TRACKING</small>
+                </div>
+
+                <div class="project-info">
+                    <h3>Weather App</h3>
+                    <p>A simple weather application with a graphical interface.</p>
+                    <div class="project-tags">
+                        <span>Python</span>
+                        <span>Tkinter</span>
+                        <span>API</span>
+                    </div>
+                </div>
+
+            </article>
+
+
+            <article class="project-card tilt-card reveal">
+
+                <div class="project-top">
+                    <span>WEB DEVELOPMENT</span>
+                    <span>↗</span>
+                </div>
+
+                <div class="project-visual project-three">
+                    <span>SMART AGRO</span>
+                    <small>INVENTORY MANAGEMENT</small>
+                </div>
+
+                <div class="project-info">
+                    <h3>Smart Agro Management</h3>
+                    <p>Inventory, billing and stock management for agro shops.</p>
+                    <div class="project-tags">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <span>Database</span>
+                    </div>
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- CONTACT SECTION -->
+    <section class="content-section contact-section" id="contact">
+
+        <div class="contact-content reveal">
+
+            <h2>Have an idea?<br>
+                Let's make it <span>happen.</span>
+            </h2>
+
+            <a href="mailto:your-email@example.com"
+               class="contact-button magnetic">
+                SAY HELLO <span>↗</span>
+            </a>
+
+        </div>
+
+        <footer>
+            <span>hey thanks for visiting my page. i love to learn and create new things, whatever i am gona create i am uploading it here so be sure to check it out😊</span>
+
+            <div class="social-links" aria-label="Social media links">
+                <a class="social-toy instagram-toy" href="https://www.instagram.com/rudra_kurlapkar?utm_source=qr&hvrq=amUxMDNyd2xhdjZx" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                    <img src="images/insta.png" alt="Instagram Icon" width="22" height="22">
+                </a>
+                <a class="social-toy discord-toy" href="https://discord.com/users/" target="_blank" rel="noopener noreferrer" aria-label="discord" title="discord">
+                    <img src="images/discord.png" alt="Discord Icon" width="22" height="22">
+                </a>
+                <a class="social-toy linkedin-toy" href="https://www.linkedin.com/in/rudra-kurlapkar-746629342" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                    <img src="images/linkedin.png" alt="LinkedIn Icon" width="22" height="22">
+                </a>
+                <a class="social-toy github-toy" href="https://github.com/Rudrakurlapkar07" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                    <img src="images/github.png" alt="GitHub Icon" width="22" height="22">
+                </a>
+                <a class="social-toy whatsapp-toy" href="https://wa.me/918624935578" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+                    <img src="images/whatsapp.png" alt="WhatsApp Icon" width="22" height="22">
+                </a>
+                <a class="social-toy email-toy" href="https://mail.google.com/mail/?view=cm&fs=1&to=rkg51268@gmail.com&utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer" aria-label="Email" title="Email">
+                    <img src="images/letter.png" alt="Email Icon" width="22" height="22">
+                </a>
+
+                <a class="social-toy up-arrow-toy" href="#home"
+                rel="noopener noreferrer" aria-label="Back to Top" title="Back to Top">
+                    <img src="images/back-to-top.png" alt="Back to Top" width="22" height="22">
+                </a>
+            </div>
+
+        </footer>
+
+    </section>
+
+    <svg id="mouse-trail">
+    <path id="trail-path"></path>
+    </svg>
+
+    <script>
+
+/* =================================
+   2. LIVE INDIA CLOCK
+================================= */
+
+function updateClock() {
+
+    const clock = document.getElementById("clock");
+
+    if (!clock) return;
+
+    clock.textContent = new Intl.DateTimeFormat("en-IN", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+    }).format(new Date());
+
+}
+
+updateClock();
+setInterval(updateClock, 1000);
+
+
+/* =================================
+   3. SCROLL PROGRESS
+================================= */
+
+window.addEventListener("scroll", () => {
+
+    const scrollTop = window.scrollY;
+
+    const documentHeight =
+        document.documentElement.scrollHeight -
+        window.innerHeight;
+
+    const progress = documentHeight > 0
+        ? (scrollTop / documentHeight) * 100
+        : 0;
+
+    document.querySelector(".scroll-progress").style.width =
+        progress + "%";
+
+});
+
+
+/* =================================
+   4. SCROLL REVEAL
+================================= */
+
+const revealObserver = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+            revealObserver.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.15
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    revealObserver.observe(element);
+});
+
+
+/* =================================
+   5. CHARACTER PARALLAX
+================================= */
+
+const hero = document.querySelector(".hero");
+const character = document.querySelector(".character");
+
+if (window.matchMedia("(pointer: fine)").matches) {
+
+    hero.addEventListener("mousemove", (e) => {
+
+        const rect = hero.getBoundingClientRect();
+
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+        character.style.transform =
+            `translate(${x * 18}px, ${y * 12}px)`;
+
+    });
+
+    hero.addEventListener("mouseleave", () => {
+
+        character.style.transform = "translate(0, 0)";
+
+    });
+
+}
+
+
+/* =================================
+   6. MAGNETIC LINKS
+================================= */
+
+const magneticItems = document.querySelectorAll(".magnetic");
+
+magneticItems.forEach(item => {
+
+    item.addEventListener("mousemove", (e) => {
+
+        if (!window.matchMedia("(pointer: fine)").matches) return;
+
+        const rect = item.getBoundingClientRect();
+
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+
+        item.style.transform =
+            `translate(${x * 0.15}px, ${y * 0.2}px)`;
+
+    });
+
+    item.addEventListener("mouseleave", () => {
+
+        item.style.transform = "translate(0, 0)";
+
+    });
+
+});
+
+
+/* =================================
+   7. 3D PROJECT CARD TILT
+================================= */
+
+const cards = document.querySelectorAll(".tilt-card");
+
+if (window.matchMedia("(pointer: fine)").matches) {
+
+    cards.forEach(card => {
+
+        card.addEventListener("mousemove", (e) => {
+
+            const rect = card.getBoundingClientRect();
+
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const rotateX = (centerY - y) / 25;
+            const rotateY = (x - centerX) / 25;
+
+            card.style.transform =
+                `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+
+        });
+
+        card.addEventListener("mouseleave", () => {
+
+            card.style.transform =
+                "perspective(1000px) rotateX(0) rotateY(0)";
+
+        });
+
+    });
+
+}
+
+
+/* =================================
+   8. SMOOTH ANCHOR NAVIGATION
+================================= */
+
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+    link.addEventListener("click", (e) => {
+
+        const target = document.querySelector(link.getAttribute("href"));
+
+        if (target) {
+
+            e.preventDefault();
+
+            target.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }
+
+    });
+
+});
+
+// NAME LETTER POP EFFECT
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const name = document.querySelector(".pop-name");
+
+    if (!name) return;
+
+    const text = name.textContent;
+    name.innerHTML = "";
+
+    [...text].forEach(function (char) {
+
+        const letter = document.createElement("span");
+
+        letter.classList.add("letter");
+        letter.textContent = char === " " ? "\u00A0" : char;
+
+        name.appendChild(letter);
+
+    });
+
+});
+    </script>
+
+    <script>
+
+
+// When the pointer searches through the icon pile, nearby icons scoot aside.
+(() => {
+    const pile = document.querySelector('.contact-section .social-links');
+    if (!pile || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const toys = [...pile.querySelectorAll('.social-toy')];
+    pile.addEventListener('pointermove', (event) => {
+        const pileRect = pile.getBoundingClientRect();
+        const pointerX = event.clientX - pileRect.left;
+        toys.forEach((toy, index) => {
+            const rect = toy.getBoundingClientRect();
+            const center = rect.left - pileRect.left + rect.width / 2;
+            const distance = pointerX - center;
+            const strength = Math.max(0, 1 - Math.abs(distance) / 115);
+            const direction = distance === 0 ? 0 : Math.sign(center - pointerX);
+            const shift = direction * strength * 17;
+            const tilt = direction * strength * 7;
+            toy.style.setProperty('--toy-shift', `${shift}px`);
+            toy.style.setProperty('--toy-tilt', `${tilt}deg`);
+            toy.style.zIndex = String(Math.round(strength * 4) + 1);
+        });
+    });
+    pile.addEventListener('pointerleave', () => {
+        toys.forEach(toy => {
+            toy.style.setProperty('--toy-shift', '0px');
+            toy.style.setProperty('--toy-tilt', '0deg');
+            toy.style.zIndex = '';
+        });
+    });
+})();
+    </script>
+
+
+        <script>
+        (() => {
+            const trailPath = document.getElementById("trail-path");
+            if (!trailPath) return;
+
+            let points = [];
+            const duration = 650;
+            const maxPoints = 100;
+
+            document.addEventListener("pointermove", (e) => {
+                const last = points[points.length - 1];
+
+                if (!last) {
+                    points.push({
+                        x: e.clientX,
+                        y: e.clientY,
+                        time: performance.now()
+                    });
+                    return;
+                }
+
+                // Add extra points between fast mouse movements
+                const dx = e.clientX - last.x;
+                const dy = e.clientY - last.y;
+                const distance = Math.hypot(dx, dy);
+                const steps = Math.max(1, Math.ceil(distance / 5));
+
+                for (let i = 1; i <= steps; i++) {
+                    const t = i / steps;
+
+                    points.push({
+                        x: last.x + dx * t,
+                        y: last.y + dy * t,
+                        time: performance.now()
+                    });
+                }
+
+                if (points.length > maxPoints) {
+                    points.splice(0, points.length - maxPoints);
+                }
+            });
+
+            function animateTrail() {
+                const now = performance.now();
+
+                points = points.filter(
+                    p => now - p.time < duration
+                );
+
+                let path = "";
+
+                if (points.length > 1) {
+                    path = `M ${points[0].x} ${points[0].y}`;
+
+                    for (let i = 1; i < points.length; i++) {
+                        path += ` L ${points[i].x} ${points[i].y}`;
+                    }
+                }
+
+                trailPath.setAttribute("d", path);
+
+                const opacity = points.length
+                    ? Math.max(0, 1 - (now - points[0].time) / duration)
+                    : 0;
+
+                trailPath.style.opacity = opacity;
+
+                requestAnimationFrame(animateTrail);
+            }
+
+            animateTrail();
+        })();
+</script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
