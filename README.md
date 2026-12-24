@@ -34,7 +34,18 @@ Portfolio/
 ├── script.js
 ├── gmail.png
 ├── images/
+│   └── back-to-top.png
+│   └── baground.jpg
+│   └── discord.png
+│   └── github.png
+│   └── Glowvera.png
+│   └── insta.png
+│   └── letter.png
+│   └── linkdin.png
 │   └── profile.png
+│   └── project1.png
+│   └── whatsapp.png
+
 └── README.md
 ```
 
